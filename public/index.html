@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InteliPro — Acceso al Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">IP</div>
+            <h2 style="font-size: 1.55rem; margin-bottom: 0.25rem;">Comercializadora InteliPro</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                Plataforma Comercial &amp; Analítica conectada a MongoDB Atlas
+            </p>
+
+            <div id="loginError" class="alert-error" style="display: none;"></div>
+
+            <form id="loginForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Correo Electrónico</label>
+                    <input type="email" id="correo" placeholder="usuario@intelipro.com" required>
+                </div>
+                <div>
+                    <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Contraseña</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.78rem; margin-top: 0.35rem;">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div style="margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
+                    Acceso Rápido de Demostración (1 Clic)
+                </p>
+                <div class="quick-roles">
+                    <button type="button" class="role-card" onclick="llenarAcceso('manuel@intelipro.com', '123')">
+                        <strong>Perfil Cliente</strong>
+                        <span>Catálogo y Compras</span>
+                    </button>
+                    <button type="button" class="role-card" onclick="llenarAcceso('gerente@intelipro.com', '123')">
+                        <strong>Perfil Gerente</strong>
+                        <span>Dashboard Analítico</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

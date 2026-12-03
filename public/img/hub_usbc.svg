@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_hub_usbc_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_hub_usbc_svg)"/>
+  
+          <!-- Cable USB-C -->
+          <path d="M98 90 H76 C64 90 64 62 78 62 H94" stroke="#334155" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="90" y="55" width="18" height="14" rx="3" fill="#0d9488"/>
+          <!-- Cuerpo aluminio Hub -->
+          <rect x="98" y="68" width="154" height="44" rx="10" fill="#475569"/>
+          <rect x="102" y="72" width="146" height="36" rx="8" fill="#94a3b8"/>
+          <!-- Puertos -->
+          <rect x="116" y="83" width="24" height="14" rx="2" fill="#0f172a"/>
+          <rect x="150" y="83" width="22" height="14" rx="2" fill="#0f172a"/>
+          <rect x="182" y="83" width="22" height="14" rx="2" fill="#0f172a"/>
+          <rect x="214" y="85" width="18" height="10" rx="5" fill="#0d9488"/>
+        
+</svg>

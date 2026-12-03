@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InteliPro - Dashboard Analítico</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">InteliPro Analytics (Requerimiento 8)</div>
+        <div class="nav-actions">
+            <span id="gerenteBadge" style="font-size: 0.9rem;"></span>
+            <button class="btn btn-outline" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Panel de Filtros -->
+        <div class="card" style="margin-bottom: 1.5rem; border-left: 5px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem;">
+                <div>
+                    <h3>Reporte Estadístico de Ventas</h3>
+                    <p id="resumenFiltrosActivos" style="font-size: 0.85rem; color: var(--text-muted);">
+                        Aggregation Pipeline en MongoDB Atlas
+                    </p>
+                </div>
+                <button type="button" id="btnLimpiarFiltros" class="btn btn-outline">
+                    Limpiar Filtros
+                </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem;">
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Sucursal / Tienda:</label>
+                    <select id="dashboardTiendaSelect"></select>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Categoría:</label>
+                    <select id="filtroCategoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Producto:</label>
+                    <select id="filtroProducto">
+                        <option value="">Todos los productos</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Año de Venta:</label>
+                    <select id="filtroAnio">
+                        <option value="">Todos los años</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Fecha Específica:</label>
+                    <input type="date" id="filtroFecha">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjetas KPI -->
+        <div class="kpi-grid">
+            <div class="card kpi-card">
+                <h4>Ingresos Brutos</h4>
+                <div class="value" id="kpiIngresos">$0.00</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Ventas Realizadas</h4>
+                <div class="value" id="kpiOperaciones">0</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Comisiones Generadas</h4>
+                <div class="value" id="kpiComisiones">$0.00</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Impuestos Retenidos (4.3%)</h4>
+                <div class="value" id="kpiImpuestos">$0.00</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Venta Más Alta</h4>
+                <div class="value" id="kpiMax" style="color: var(--success-dark);">$0.00</div>
+            </div>
+            <div class="card kpi-card">
+                <h4>Venta Más Baja</h4>
+                <div class="value" id="kpiMin">$0.00</div>
+            </div>
+        </div>
+
+        <!-- Gráfica y Tabla -->
+        <div class="dashboard-charts">
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">Unidades Vendidas por Producto</h4>
+                <canvas id="graficaProductos"></canvas>
+            </div>
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">Desglose de Ingresos por Producto</h4>
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--border); text-align: left;">
+                            <th style="padding: 0.5rem 0;">Producto</th>
+                            <th>Categoría</th>
+                            <th>Unidades</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductosBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

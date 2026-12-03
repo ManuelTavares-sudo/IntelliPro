@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_mouse_pro_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_mouse_pro_svg)"/>
+  
+          <!-- Cuerpo ergonómico -->
+          <rect x="128" y="30" width="64" height="118" rx="32" fill="#1e293b"/>
+          <rect x="133" y="35" width="54" height="108" rx="27" fill="#334155"/>
+          <!-- División botones superiores -->
+          <line x1="133" y1="76" x2="187" y2="76" stroke="#1e293b" stroke-width="3"/>
+          <line x1="160" y1="35" x2="160" y2="76" stroke="#1e293b" stroke-width="3"/>
+          <!-- Rueda scroll iluminada -->
+          <rect x="155" y="46" width="10" height="20" rx="5" fill="#10b981"/>
+          <!-- Botón DPI -->
+          <circle cx="160" cy="86" r="3.5" fill="#34d399"/>
+        
+</svg>

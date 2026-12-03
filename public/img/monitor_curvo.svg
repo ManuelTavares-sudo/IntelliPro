@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_monitor_curvo_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_monitor_curvo_svg)"/>
+  
+          <!-- Soporte -->
+          <rect x="152" y="114" width="16" height="24" fill="#475569"/>
+          <path d="M122 142 L160 132 L198 142" stroke="#334155" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Pantalla Curva -->
+          <path d="M76 34 Q160 44 244 34 L244 114 Q160 122 76 114 Z" fill="#1e1b4b"/>
+          <path d="M83 41 Q160 50 237 41 L237 107 Q160 114 83 107 Z" fill="#7c3aed"/>
+          <path d="M83 41 Q140 48 165 48 L125 109 Q100 108 83 107 Z" fill="#a78bfa" opacity="0.35"/>
+        
+</svg>

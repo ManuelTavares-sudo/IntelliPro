@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InteliPro — Tienda Oficial en Línea</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">InteliPro Store</div>
+        <div class="nav-actions">
+            <span id="usuarioBadge">Cargando usuario...</span>
+            <button class="btn btn-outline" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Banner Promocional E-Commerce -->
+        <div class="store-hero">
+            <div>
+                <span class="store-hero-badge">Catálogo Oficial Multi-Sucursal 2026</span>
+                <h2>Equipamiento Tecnológico InteliPro</h2>
+                <p>Consulta existencias en tiempo real por sucursal, arma tu pedido y recibe tu comprobante digital al instante.</p>
+            </div>
+            <div class="store-trust-pills">
+                <div class="trust-pill">Stock en Tiempo Real</div>
+                <div class="trust-pill">Pago Seguro SSL</div>
+                <div class="trust-pill">Garantía Directa</div>
+            </div>
+        </div>
+
+        <div class="tienda-layout">
+            <!-- Columna Izquierda: Filtros y Catálogo -->
+            <div>
+                <div class="card" style="margin-bottom: 1.35rem;">
+                    <div class="toolbar-tienda">
+                        <div>
+                            <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Sucursal de Compra:</label>
+                            <select id="tiendaSelect"></select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Buscar Producto o Marca:</label>
+                            <input type="text" id="busquedaInput" placeholder="Ej. Laptop, Ryzen, Monitor, Sony...">
+                        </div>
+                    </div>
+
+                    <div id="categoriasContainer" class="filtros-categorias" style="margin-bottom: 0;"></div>
+                </div>
+
+                <div id="productosGrid" class="productos-grid"></div>
+            </div>
+
+            <!-- Columna Derecha: Carrito Flotante -->
+            <aside class="carrito-sidebar">
+                <div class="carrito-header">
+                    <h3 style="font-size: 1.1rem;">Tu Carrito</h3>
+                    <span id="contadorCarrito" class="badge" style="margin: 0;">0 artículos</span>
+                </div>
+
+                <div id="carritoItems"></div>
+
+                <div class="carrito-totales">
+                    <div class="fila-total">
+                        <span>Subtotal:</span>
+                        <strong id="carritoSubtotal">$0.00</strong>
+                    </div>
+                    <div class="fila-total">
+                        <span>Impuesto (4.3%):</span>
+                        <strong id="carritoImpuesto">$0.00</strong>
+                    </div>
+                    <div class="fila-final">
+                        <span>Total a Pagar:</span>
+                        <span id="carritoTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <button id="btnAbrirPago" class="btn btn-success" style="width: 100%; margin-top: 1.15rem; padding: 0.8rem;" onclick="abrirModalPago()" disabled>
+                    Proceder al Pago
+                </button>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal de Pago con Llenado Rápido -->
+    <div id="modalPago" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <h3>Finalizar Compra Segura</h3>
+                <button type="button" class="btn btn-outline" onclick="llenarTarjetaPrueba()" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+                    Llenado Rápido (Tarjeta Demo)
+                </button>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1.15rem;">
+                Total a cargar: <strong id="pagoTotalResumen" style="color: var(--primary-dark);">$0.00</strong>
+            </p>
+
+            <form id="formPago" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Titular de la Tarjeta</label>
+                    <input type="text" id="tarjetaTitular" placeholder="Nombre completo como aparece en la tarjeta" required>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Número de Tarjeta (16 dígitos)</label>
+                    <input type="text" id="tarjetaNumero" maxlength="19" placeholder="4532 8910 4421 7788" required>
+                </div>
+                <div class="form-row-2">
+                    <div>
+                        <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Expiración (MM/AA)</label>
+                        <input type="text" id="tarjetaExp" maxlength="5" placeholder="09/29" required>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Código CVV</label>
+                        <input type="password" id="tarjetaCvv" maxlength="4" placeholder="418" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.65rem;">
+                    <button type="button" class="btn btn-outline" style="flex: 1;" onclick="cerrarModalPago()">Cancelar</button>
+                    <button type="submit" id="btnConfirmarPago" class="btn btn-success" style="flex: 1.4;">Confirmar y Pagar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Comprobante Oficial -->
+    <div id="modalTicket" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div style="text-align: center; margin-bottom: 0.5rem;">
+                <span class="receipt-status">TRANSACCIÓN APROBADA</span>
+                <h3>Comprobante Oficial de Venta</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted);">Registrado en MongoDB Atlas (InteliPro_DB)</p>
+            </div>
+
+            <div id="ticketContenido" class="receipt-box"></div>
+
+            <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="btn btn-outline" style="flex: 1;" onclick="window.print()">Imprimir Ticket</button>
+                <button type="button" class="btn btn-primary" style="flex: 1;" onclick="cerrarModalTicket()">Seguir Comprando</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="store-footer">
+        <div><strong>Comercializadora InteliPro</strong> — Plataforma E-Commerce &amp; Analítica Cloud</div>
+        <div>Sucursales Centro • Norte • Sur &nbsp;|&nbsp; IVA Preferencial 4.3%</div>
+    </footer>
+
+    <script src="js/tienda.js"></script>
+</body>
+</html>

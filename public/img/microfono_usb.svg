@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_microfono_usb_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="100%" stop-color="#fff1f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_microfono_usb_svg)"/>
+  
+          <!-- Base y soporte -->
+          <rect x="132" y="136" width="56" height="8" rx="4" fill="#1e293b"/>
+          <rect x="156" y="114" width="8" height="24" fill="#475569"/>
+          <path d="M134 86 V96 C134 112 186 112 186 96 V86" stroke="#334155" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Cápsula micrófono -->
+          <rect x="142" y="34" width="36" height="68" rx="18" fill="#1e293b"/>
+          <path d="M142 66 H178 V84 C178 94 170 102 160 102 C150 102 142 94 142 84 Z" fill="#e11d48"/>
+          <!-- Rejilla -->
+          <line x1="148" y1="46" x2="172" y2="46" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="146" y1="54" x2="174" y2="54" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="160" cy="80" r="4" fill="#ffffff"/>
+        
+</svg>

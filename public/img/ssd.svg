@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcfce7" />
+      <stop offset="100%" stop-color="#d1fae5" />
+    </linearGradient>
+    <linearGradient id="sticker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#bg6)" />
+  <g transform="rotate(-14 200 130)">
+    <rect x="75" y="92" width="250" height="76" rx="8" fill="#0f172a" />
+    <rect x="62" y="106" width="15" height="48" rx="2" fill="#f59e0b" />
+    <rect x="105" y="102" width="200" height="56" rx="5" fill="url(#sticker)" />
+    <text x="205" y="135" fill="#ffffff" font-family="Segoe UI, sans-serif" font-weight="bold" font-size="18" text-anchor="middle">NVMe Gen4 1TB</text>
+  </g>
+</svg>

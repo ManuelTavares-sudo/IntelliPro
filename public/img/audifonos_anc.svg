@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_audifonos_anc_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#fdf2f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_audifonos_anc_svg)"/>
+  
+          <!-- Ondas ANC -->
+          <path d="M92 78 Q80 96 92 114" stroke="#db2777" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M228 78 Q240 96 228 114" stroke="#db2777" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <!-- Diadema -->
+          <path d="M110 92 V76 C110 46 210 46 210 76 V92" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M126 54 Q160 44 194 54" stroke="#db2777" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Copas Over-Ear -->
+          <rect x="98" y="82" width="24" height="50" rx="12" fill="#db2777"/>
+          <rect x="116" y="86" width="10" height="42" rx="5" fill="#1e293b"/>
+          <rect x="198" y="82" width="24" height="50" rx="12" fill="#db2777"/>
+          <rect x="194" y="86" width="10" height="42" rx="5" fill="#1e293b"/>
+        
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="g_laptop_pro_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#g_laptop_pro_svg)"/>
+  
+          <!-- Pantalla -->
+          <rect x="82" y="28" width="156" height="96" rx="8" fill="#1e293b"/>
+          <rect x="90" y="36" width="140" height="80" rx="4" fill="#2563eb"/>
+          <path d="M90 36 L175 36 L130 116 L90 116 Z" fill="#3b82f6" opacity="0.45"/>
+          <rect x="104" y="52" width="64" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+          <rect x="104" y="66" width="44" height="6" rx="3" fill="#93c5fd"/>
+          <circle cx="160" cy="32" r="1.5" fill="#94a3b8"/>
+          <!-- Base aluminio -->
+          <path d="M64 124 H256 L248 134 C246 137 242 138 238 138 H82 C78 138 74 137 72 134 Z" fill="#94a3b8"/>
+          <rect x="142" y="124" width="36" height="4" rx="2" fill="#64748b"/>
+        
+</svg>
